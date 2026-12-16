@@ -69,6 +69,22 @@ const (
 		<item name="android:statusBarColor">#40000000</item>
 	</style>
 </resources>`
+	// Android 9.0(API 28)+ 的挖孔屏/刘海屏适配。
+	// 小米13(Android 13)会命中此主题: 内容可延伸到屏幕两侧的安全区,
+	// 状态栏/导航栏透明, 由 Web 层的 safe-area-inset 精确控制内边距,
+	// 避免正文、按钮被居中挖孔或底部手势条遮挡。
+	themesV28 = `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<style name="Theme.GioApp" parent="android:style/Theme.NoTitleBar">
+		<item name="android:windowBackground">@android:color/white</item>
+
+		<item name="android:windowDrawsSystemBarBackgrounds">true</item>
+		<item name="android:navigationBarColor">@android:color/transparent</item>
+		<item name="android:statusBarColor">@android:color/transparent</item>
+		<item name="android:windowLightStatusBar">false</item>
+		<item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+	</style>
+</resources>`
 )
 
 func init() {
@@ -314,6 +330,8 @@ func archiveAndroid(tmpDir string, bi *buildInfo, perms []string) (err error) {
 	themesXML.Write([]byte(themes))
 	themesXML21 := aarw.Create("res/values-v21/themes.xml")
 	themesXML21.Write([]byte(themesV21))
+	themesXML28 := aarw.Create("res/values-v28/themes.xml")
+	themesXML28.Write([]byte(themesV28))
 	permissions, features := getPermissions(perms)
 	// Disable input emulation on ChromeOS.
 	manifest := aarw.Create("AndroidManifest.xml")
@@ -400,8 +418,9 @@ func exeAndroid(tmpDir string, tools *androidTools, bi *buildInfo, extraJars, pe
 	resDir := filepath.Join(tmpDir, "res")
 	valDir := filepath.Join(resDir, "values")
 	v21Dir := filepath.Join(resDir, "values-v21")
+	v28Dir := filepath.Join(resDir, "values-v28")
 	v26mipmapDir := filepath.Join(resDir, `mipmap-anydpi-v26`)
-	for _, dir := range []string{valDir, v21Dir, v26mipmapDir} {
+	for _, dir := range []string{valDir, v21Dir, v28Dir, v26mipmapDir} {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			return err
 		}
@@ -440,6 +459,10 @@ func exeAndroid(tmpDir string, tools *androidTools, bi *buildInfo, extraJars, pe
 		return err
 	}
 	err = os.WriteFile(filepath.Join(v21Dir, "themes.xml"), []byte(themesV21), 0o660)
+	if err != nil {
+		return err
+	}
+	err = os.WriteFile(filepath.Join(v28Dir, "themes.xml"), []byte(themesV28), 0o660)
 	if err != nil {
 		return err
 	}

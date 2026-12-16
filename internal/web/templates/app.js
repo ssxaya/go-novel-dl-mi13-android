@@ -5210,7 +5210,7 @@ function initReaderSettings() {
   fontText.textContent = "字号";
   const fontSelect = document.createElement("select");
   fontSelect.className = "reader-setting-select";
-  [14, 16, 18, 20, 22, 24].forEach((size) => {
+  [12, 14, 16, 18, 20, 22, 24].forEach((size) => {
     const option = document.createElement("option");
     option.value = String(size);
     option.textContent = `${size}px`;
@@ -5289,11 +5289,13 @@ function renderReaderThemeActive() {
 }
 
 function loadReaderSettings() {
-  const fallback = { theme: "paper", fontSize: 18 };
+  // 窄屏(逻辑宽 ≤400px, 如小米13 393px)下默认字号略小, 阅读体验更佳
+  const narrowDefault = window.innerWidth <= 400 ? 16 : 18;
+  const fallback = { theme: "paper", fontSize: narrowDefault };
   try {
     const parsed = JSON.parse(localStorage.getItem("reader-settings") || "{}");
     const theme = appThemes.some((item) => item.key === parsed.theme) ? parsed.theme : fallback.theme;
-    const fontSize = [14, 16, 18, 20, 22, 24].includes(Number(parsed.fontSize)) ? Number(parsed.fontSize) : fallback.fontSize;
+    const fontSize = [12, 14, 16, 18, 20, 22, 24].includes(Number(parsed.fontSize)) ? Number(parsed.fontSize) : fallback.fontSize;
     return { theme, fontSize };
   } catch {
     return fallback;

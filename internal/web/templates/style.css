@@ -4258,3 +4258,38 @@ body.has-action-sheet { overflow: hidden; }
     user-select: none;
   }
 }
+
+/* ======== 小米13 等窄长屏(逻辑宽 ≤400px, 如 2400×1080)特化适配 ======== */
+/* 小米13 逻辑宽度约 393px, 比常见 412px 更窄, 需要细分断点避免溢出 */
+@media (max-width: 400px) {
+  /* 搜索工作区: 输入框与操作按钮不挤压 */
+  .search-field { min-width: 0; }
+  .search-form { gap: 10px; }
+  .search-actions {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .search-actions .search-button { min-width: 0; padding: 0 14px; }
+
+  /* 顶栏 Tab: 更紧凑的内边距, 避免三 Tab 在 393px 下溢出 */
+  .tab-bar { width: 100%; gap: 3px; }
+  .tab-button { min-height: 36px; padding: 0 12px; font-size: 13px; gap: 5px; }
+
+  /* 阅读器: 窄屏下正文宽度占满、边距收窄、字号行距略降 */
+  .reader-page-viewport {
+    width: calc(100% - 24px);
+    left: 0;
+    right: 0;
+  }
+  .reader-content {
+    font-size: 17px;
+    line-height: 1.82;
+  }
+  .reader-content p { text-indent: 1.8em; }
+  .reader-topbar { gap: 8px; }
+  .reader-bg-picker { gap: 6px; }
+
+  /* 设置中心等浮层在窄屏下占满宽度 */
+  .settings-pane { max-width: 100%; padding: 0 4px; }
+}
