@@ -1,10 +1,22 @@
-# go-novel-dl
+# go-novel-dl-mi13-android
 
-> ⭐ 如果这个项目正在帮你省时间，欢迎顺手点一个 Star。Star 越多，作者越能确认这个工具确实有人在用，也会更有动力优先修复失效站点、适配新站点和更新版本。
+> 📱 **小米13 安卓特化版** — 基于 [guohuiyuan/go-novel-dl](https://github.com/guohuiyuan/go-novel-dl) 的魔改分支，专门针对小米13（2400×1080 / 逻辑宽约 393px / Android 13）等窄长屏设备做了显示与挖孔/手势导航适配。
 
 <p align="center">
   <img src="./internal/web/templates/icon-256.png" alt="Novel Downloader Icon" width="220" />
 </p>
+
+## 关于本仓库
+
+这是 [go-novel-dl](https://github.com/guohuiyuan/go-novel-dl) 的 **小米13 安卓特化魔改版**，在原项目基础上做了以下针对性改动：
+
+- **窄屏显示适配**：新增 `max-width: 400px` 断点，优化 393px 逻辑宽度下的搜索区、顶栏 Tab、阅读器与设置面板布局，避免溢出
+- **阅读器优化**：字号档位新增 `12px`，窄屏下默认字号从 18px 降至 16px，阅读体验更适合窄长屏
+- **挖孔屏 / 手势导航适配**：新增 `values-v28` 主题，开启 `windowLayoutInDisplayCutoutMode=shortEdges` 与透明状态栏/导航栏，配合 `safe-area-inset` 精确避让居中挖孔和底部手势条
+
+其余能力与原项目一致，完整功能说明见下文。
+
+> ⭐ 如果这个项目正在帮你省时间，欢迎顺手点一个 Star。
 
 `go-novel-dl` 是一个基于 Go 的多源小说下载工具，当前同时提供：
 
@@ -14,19 +26,14 @@
 
 ## 下载安装
 
-推荐优先下载与操作系统和 CPU 架构匹配的桌面版。所有下载项也可在
-[GitHub Releases](https://github.com/guohuiyuan/go-novel-dl/releases/latest) 查看和选择。
+> **小米13 用户直接下载下方 `novel-dl_arm64-v8a.apk` 安装即可。** 本仓库只维护安卓特化版产物，桌面版 / iOS 等其它平台请到上游原仓库 [guohuiyuan/go-novel-dl](https://github.com/guohuiyuan/go-novel-dl/releases/latest) 获取。
 
 | 平台 | 推荐下载 | 其它版本 |
 | --- | --- | --- |
-| Windows | [桌面版 x64](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl-desktop-windows-amd64.zip) | [桌面版 ARM64](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl-desktop-windows-arm64.zip) · [桌面版 32 位](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl-desktop-windows-386.zip) · [CLI x64](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl_windows_amd64.zip) |
-| macOS Apple Silicon | [DMG 安装包](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl-desktop-macos-arm64.dmg) | [PKG 安装包](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl-desktop-macos-arm64.pkg) · [CLI](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl_darwin_arm64.tar.gz) |
-| macOS Intel | [DMG 安装包](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl-desktop-macos-amd64.dmg) | [PKG 安装包](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl-desktop-macos-amd64.pkg) · [CLI](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl_darwin_amd64.tar.gz) |
-| Linux x64 | [AppImage](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl-desktop-linux-amd64.AppImage) | [DEB](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl-desktop-linux-amd64.deb) · [RPM](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl-desktop-linux-amd64.rpm) · [TAR.GZ](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/go-novel-dl-desktop-linux-amd64.tar.gz) |
-| Android ARM64 | [推荐 APK](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/novel-dl_arm64-v8a.apk) | [全 ABI 兼容 APK](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/novel-dl.apk) · [x86_64 模拟器 APK](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/novel-dl_x86_64.apk) |
-| iOS | [未签名 IPA](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/novel-dl-ios-unsigned.ipa) | [SHA-256 校验文件](https://github.com/guohuiyuan/go-novel-dl/releases/latest/download/novel-dl-ios-unsigned.ipa.sha256) |
+| Android（小米13） | [arm64-v8a APK](https://github.com/ssxaya/go-novel-dl-mi13-android/releases/latest/download/novel-dl_arm64-v8a.apk) | [全 ABI 兼容 APK](https://github.com/ssxaya/go-novel-dl-mi13-android/releases/latest/download/novel-dl.apk) · [x86_64 模拟器 APK](https://github.com/ssxaya/go-novel-dl-mi13-android/releases/latest/download/novel-dl_x86_64.apk) |
+| 桌面版 / iOS | 见上游仓库 | [guohuiyuan/go-novel-dl Releases](https://github.com/guohuiyuan/go-novel-dl/releases/latest) |
 
-Android 用户优先选择 `arm64-v8a`；只有分片 APK 无法安装时再使用全 ABI 兼容包。
+小米13 等 arm64 手机优先选择 `arm64-v8a`；只有分片 APK 无法安装时再使用全 ABI 兼容包。
 
 iOS 的未签名 IPA 需要先签名才能安装。可以使用 [xtool](https://github.com/xtool-org/xtool)、SideStore、AltStore 或自己的开发者证书。
 
@@ -87,7 +94,7 @@ xtool install ./novel-dl-ios-unsigned.ipa
 
 应用内安装和命令行更新会从 GitHub 官方 API 核对版本和 SHA-256。下载可使用镜像，无法核验时会取消安装。直接替换的程序会在原目录保留一份 `.noveldl-previous` 备份，替换失败时自动尝试恢复。
 
-完整 changelog 见 [GitHub Releases](https://github.com/guohuiyuan/go-novel-dl/releases)。各版本的能力差异已并入下方对应章节，本节不再单独罗列。
+本仓库 changelog 见 [GitHub Releases](https://github.com/ssxaya/go-novel-dl-mi13-android/releases)，上游完整 changelog 见 [guohuiyuan/go-novel-dl Releases](https://github.com/guohuiyuan/go-novel-dl/releases)。各版本的能力差异已并入下方对应章节，本节不再单独罗列。
 
 ## 架构概览
 
@@ -737,7 +744,7 @@ http://localhost:8080/novel
 
 ## 许可证
 
-本项目遵循 GNU Affero General Public License v3.0（AGPL-3.0）。详情见 [LICENSE](LICENSE)。
+本项目是 [guohuiyuan/go-novel-dl](https://github.com/guohuiyuan/go-novel-dl) 的派生版本，沿用其许可证 GNU Affero General Public License v3.0（AGPL-3.0）。详情见 [LICENSE](LICENSE)。
 
 ## 使用说明
 
